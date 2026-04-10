@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zanzibar Vegetables | Spice Island Greens</title>
+  <!-- Google Fonts & Font Awesome 6 (free) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FEF9EF;
+      color: #2C3A1F;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom variables */
+    :root {
+      --spice-orange: #E67E22;
+      --clove-brown: #8B5A2B;
+      --zanzibar-green: #2A6B2F;
+      --leaf-green: #3D8B40;
+      --sand-cream: #FFF3E0;
+      --card-bg: #FFFFFF;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+      --shadow-hover: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+      --border-radius-card: 1.75rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 1.5rem 0 1rem;
+      border-bottom: 2px solid rgba(230, 126, 34, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--zanzibar-green);
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: var(--spice-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2C3A1F;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--spice-orange);
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1rem 3.5rem;
+      background: linear-gradient(135deg, rgba(42, 107, 47, 0.03) 0%, rgba(230, 126, 34, 0.05) 100%);
+      border-radius: 2rem;
+      margin: 2rem 0 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #1F3B1C;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 span {
+      color: var(--spice-orange);
+      border-bottom: 3px solid var(--spice-orange);
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 1.2rem auto 0;
+      color: #4A5B3A;
+    }
+
+    .hero-badge {
+      margin-top: 1.8rem;
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-badge span {
+      background: white;
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      border: 1px solid rgba(230,126,34,0.3);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      margin-top: 2rem;
+      background: var(--zanzibar-green);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.25s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .btn-ghost:hover {
+      background: var(--spice-orange);
+      transform: translateY(-3px);
+    }
+
+    /* section titles */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin: 3rem 0 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 60%;
+      height: 3px;
+      background: var(--spice-orange);
+      margin-top: 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* vegetable grid */
+    .veg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .veg-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius-card);
+      padding: 1.8rem 1.5rem 1.8rem;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.02);
+      text-align: center;
+      cursor: default;
+    }
+
+    .veg-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(230,126,34,0.3);
+    }
+
+    .veg-emoji {
+      font-size: 3.8rem;
+      background: #FEF2E4;
+      width: 85px;
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 12px rgba(0,0,0,0.03);
+      transition: transform 0.2s;
+    }
+    .veg-card:hover .veg-emoji {
+      transform: scale(1.02);
+    }
+
+    .veg-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1F3B1C;
+      letter-spacing: -0.2px;
+    }
+    .veg-swa {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--spice-orange);
+      background: #FFF0E0;
+      display: inline-block;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      margin-top: 0.4rem;
+    }
+    .veg-desc {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #3C4D2E;
+      line-height: 1.45;
+    }
+    .veg-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      background: #E9F3E6;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #2A6B2F;
+    }
+
+    /* dishes section */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .dish-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      transition: all 0.25s;
+      border-left: 6px solid var(--spice-orange);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+    .dish-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .dish-card p {
+      color: #4B5E3A;
+      font-size: 0.95rem;
+    }
+    .dish-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--clove-brown);
+    }
+
+    /* spice highlight */
+    .spice-note {
+      background: linear-gradient(120deg, #FFF1E0, #FFF8F0);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .spice-text {
+      flex: 2;
+    }
+    .spice-text h3 {
+      font-size: 1.6rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .spice-text p {
+      margin-top: 0.3rem;
+    }
+    .spice-icon {
+      font-size: 3rem;
+      color: var(--spice-orange);
+      flex: 0;
+    }
+
+    /* footer */
+    footer {
+      margin-top: 5rem;
+      background: #1C2E19;
+      color: #E6EEDF;
+      padding: 2rem 0;
+      border-radius: 2rem 2rem 0 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-inner p {
+      font-size: 0.9rem;
+    }
+    .social i {
+      font-size: 1.3rem;
+      margin-left: 1rem;
+      color: #FFC085;
+      transition: 0.2s;
+    }
+    .social i:hover {
+      color: white;
+    }
+
+    /* responsive */
+    @media (max-width: 750px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .veg-card {
+        padding: 1.5rem;
+      }
+      .spice-note {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1rem;
+      }
+      .veg-emoji {
+        width: 70px;
+        height: 70px;
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-seedling"></i>
+      <span>Zanzibar Greens</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Mboga</a></li>
+      <li><a href="#">Recipes</a></li>
+      <li><a href="#">Spice Trails</a></li>
+    </ul>
+  </nav>
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>Zanzibar <span>Vegetables & Spice</span></h1>
+    <p>From the fertile soils of the Spice Islands — discover vibrant, nutrient-rich vegetables that define Swahili cuisine and island freshness.</p>
+    <div class="hero-badge">
+      <span><i class="fas fa-leaf"></i> Organic heritage</span>
+      <span><i class="fas fa-thermometer-half"></i> Tropical grown</span>
+      <span><i class="fas fa-utensils"></i> Traditional dishes</span>
+    </div>
+    <a href="#veg-collection" class="btn-ghost">Explore Mboga <i class="fas fa-arrow-down"></i></a>
+  </div>
+
+  <!-- vegetables grid section -->
+  <div id="veg-collection">
+    <h2 class="section-title">🍃 Indigenous Zanzibar Vegetables</h2>
+    <div class="veg-grid">
+      
+      <!-- Bamia - Okra -->
+      <div class="veg-card">
+        <div class="veg-emoji">🌿</div>
+        <div class="veg-name">Bamia</div>
+        <div class="veg-swa">Okra · Ladyfinger</div>
+        <div class="veg-desc">Tender pods used in rich coconut stews & curries. High in fiber and vitamins, often paired with seafood or goat meat.</div>
+        <div class="veg-tag"><i class="fas fa-fire"></i> Stew essential</div>
+      </div>
+      
+      <!-- Mchicha - Amaranth -->
+      <div class="veg-card">
+        <div class="veg-emoji">🥬</div>
+        <div class="veg-name">Mchicha</div>
+        <div class="veg-swa">Amaranth greens</div>
+        <div class="veg-desc">Soft leafy green cooked with coconut milk, peanuts, and onions. Packed with iron and a Zanzibar daily staple.</div>
+        <div class="veg-tag"><i class="fas fa-hand-peace"></i> Super green</div>
+      </div>
+      
+      <!-- Bilinganya - Eggplant -->
+      <div class="veg-card">
+        <div class="veg-emoji">🍆</div>
+        <div class="veg-name">Bilinganya</div>
+        <div class="veg-swa">African eggplant</div>
+        <div class="veg-desc">Small, slightly bitter eggplants shine in spicy curries & masala fries. Absorbs aromatic Zanzibari spices perfectly.</div>
+        <div class="veg-tag"><i class="fas fa-pepper-hot"></i> Curry favorite</div>
+      </div>
+      
+      <!-- Nyanya - Tomato -->
+      <div class="veg-card">
+        <div class="veg-emoji">🍅</div>
+        <div class="veg-name">Nyanya</div>
+        <div class="veg-swa">Tomato</div>
+        <div class="veg-desc">Sun-ripened, juicy tomatoes form the base of countless sauces, kachumbari salsa, and fish curries.</div>
+        <div class="veg-tag"><i class="fas fa-blender"></i> Fresh & tangy</div>
+      </div>
+      
+      <!-- Pilipili Hoho - Bell Pepper -->
+      <div class="veg-card">
+        <div class="veg-emoji">🫑</div>
+        <div class="veg-name">Pilipili Hoho</div>
+        <div class="veg-swa">Sweet bell pepper</div>
+        <div class="veg-desc">Crunchy, mild peppers add color and sweetness to pilau rice, stir-fries, and grilled platters.</div>
+        <div class="veg-tag"><i class="fas fa-crunch"></i> Crisp & juicy</div>
+      </div>
+      
+      <!-- Kiazi / Viazi Vitamu - Sweet Potato -->
+      <div class="veg-card">
+        <div class="veg-emoji">🍠</div>
+        <div class="veg-name">Viazi Vitamu</div>
+        <div class="veg-swa">Sweet potato</div>
+        <div class="veg-desc">Golden-orange flesh, naturally sweet. Roasted, boiled, or added to coconut bean stews (mchicha viazi).</div>
+        <div class="veg-tag"><i class="fas fa-heartbeat"></i> Energy root</div>
+      </div>
+      
+      <!-- Maboga - Pumpkin -->
+      <div class="veg-card">
+        <div class="veg-emoji">🎃</div>
+        <div class="veg-name">Maboga</div>
+        <div class="veg-swa">Pumpkin / squash</div>
+        <div class="veg-desc">Used in both sweet and savory dishes; pumpkin leaves (maboga majani) cooked with groundnuts.</div>
+        <div class="veg-tag"><i class="fas fa-sun"></i> Versatile veg</div>
+      </div>
+      
+      <!-- Jani la Kunde - Cowpea leaves -->
+      <div class="veg-card">
+        <div class="veg-emoji">🌱</div>
+        <div class="veg-name">Jani la Kunde</div>
+        <div class="veg-swa">Cowpea leaves</div>
+        <div class="veg-desc">Nutrient-dense leafy green, lightly sautéed with onions & tomatoes — traditional side dish in Unguja.</div>
+        <div class="veg-tag"><i class="fas fa-seedling"></i> Wild harvest</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swahili traditional dishes spotlight -->
+  <div>
+    <h2 class="section-title">🍛 From Zanzibar Kitchens</h2>
+    <div class="dishes-grid">
+      <div class="dish-card">
+        <div class="dish-icon"><i class="fas fa-utensil-spoon"></i></div>
+        <h3>Mchicha wa Nazi</h3>
+        <p>Creamy amaranth greens simmered in rich coconut milk, spiced with turmeric & fresh garlic. Served with ugali or rice.</p>
+      </div>
+      <div class="dish-card">
+        <div class="dish-icon"><i class="fas fa-fish"></i></div>
+        <h3>Bamia na Samaki</h3>
+        <p>Okra and fresh reef fish stew — tamarind, coriander, and a touch of clove give it that iconic Zanzibar flavor.</p>
+      </div>
+      <div class="dish-card">
+        <div class="dish-icon"><i class="fas fa-pepper-hot"></i></div>
+        <h3>Kachumbari ya Nyanya</h3>
+        <p>Refreshing tomato, onion, chili, and lime salad — perfect alongside grilled meats or biryani.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- spice & vegetables heritage highlight -->
+  <div class="spice-note">
+    <div class="spice-icon">
+      <i class="fas fa-mortar-pestle"></i>
+    </div>
+    <div class="spice-text">
+      <h3>The Spice Islands touch 🌿</h3>
+      <p>Zanzibar’s legendary cloves, cinnamon, cardamom, and nutmeg elevate everyday vegetables into culinary treasures. Almost every Mboga dish carries whispers of ancient spice routes.</p>
+      <p style="margin-top: 0.5rem; font-style: italic;">“From the Darajani Market to family farms, vegetables here are never plain — they’re infused with island soul.”</p>
+    </div>
+    <div class="spice-icon">
+      <i class="fas fa-clover"></i>
+    </div>
+  </div>
+
+  <!-- seasonal wisdom & sustainable farming callout -->
+  <div style="background: #EFF5E9; border-radius: 1.5rem; padding: 1.5rem; margin: 2rem 0 2rem; text-align: center;">
+    <i class="fas fa-hand-holding-heart" style="font-size: 2rem; color: #E67E22;"></i>
+    <h3 style="margin: 0.5rem 0;">Shamba to Table 🌱</h3>
+    <p style="max-width: 700px; margin: 0 auto;">Local farmers in Zanzibar practice sustainable intercropping — growing vegetables alongside clove and coconut trees, preserving biodiversity and soil health.</p>
+  </div>
+  
+  <!-- footer -->
+  <footer>
+    <div class="footer-inner">
+      <p><i class="fas fa-map-marker-alt"></i> Unguja & Pemba · Tanzania</p>
+      <p>© 2025 Zanzibar Vegetablesge — celebrating island harvests</p>
+      <div class="social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-facebook"></i>
+      </div>
+    </div>
+    <p style="font-size: 0.75rem; text-align: center; margin-top: 1rem; opacity: 0.7;">Inspired by the vibrant markets of Stone Town & the Swahili coastal cuisine.</p>
+  </footer>
+</div>
+</body>
+</html>
